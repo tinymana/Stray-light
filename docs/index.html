@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stray Light: a space exploration game from Tiny Mana Studios</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="You are a small, very fast light. Fly between living planets with no loading screens, find worlds buried inside dead ones, and try not to be noticed. Free in your browser.">
+<meta property="og:title" content="Stray Light">
+<meta property="og:description" content="You are a small, very fast light. Explore living planets, buried worlds and cities that will notice you. Free in your browser.">
+<meta property="og:image" content="https://tinymana.github.io/Stray-light/img/share.jpg">
+<meta property="og:url" content="https://tinymana.github.io/Stray-light/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050a18">
+<link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/key-art.webp" imagesrcset="img/key-art-960.webp 960w, img/key-art.webp 1672w" imagesizes="100vw">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Saira:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero">
+  <h1>Stray Light</h1>
+  <img class="art" src="img/key-art.webp" srcset="img/key-art-960.webp 960w, img/key-art.webp 1672w" sizes="100vw" width="1672" height="941" alt="A chrome orb with a glowing blue core floats over a valley of red grass, blue mushrooms and a broken stone arch, with a giant planet in the sky.">
+  <div class="cta">
+    <p>You are a small, very fast light. Go and see everything.</p>
+    <a class="play" href="play/">Play now</a>
+    <small>Free, in your browser. Nothing to install.</small>
+  </div>
+</header>
+
+<main>
+<section class="leave">
+  <div class="media" id="clip"><img src="img/worlds/space.webp" srcset="img/worlds/space-800.webp 800w, img/worlds/space.webp 1600w" sizes="(min-width:900px) 64vw, 100vw" width="1600" height="900" alt="The orb high above a ringed, cloud-covered planet, with a gas giant behind it."></div>
+  <div class="say">
+    <h2>Leave a planet in seconds</h2>
+    <p>Go from standing in the grass to looking down at the whole world, then drop onto another one. There are no loading screens in between.</p>
+    <p>You move like the thing people film from their backyards. Full speed at once, dead stops, right-angle turns, and a dart in any direction.</p>
+  </div>
+</section>
+
+<section class="worlds" aria-labelledby="wh">
+  <div class="head"><h2 id="wh">Nine worlds around the first star</h2><p id="wt" aria-live="polite"></p></div>
+  <img id="wi" src="img/worlds/living.webp" srcset="img/worlds/living-800.webp 800w, img/worlds/living.webp 1600w" sizes="100vw" width="1600" height="900" alt="">
+  <div class="pick" id="wp" role="group" aria-label="Choose a world"></div>
+</section>
+
+<section class="lid">
+  <div class="say">
+    <h2>Some worlds are only a lid</h2>
+    <p>Barren planets should not breathe. When you find warm air rising from a shaft, follow it down. Whole living worlds are sealed under dead stone, each lit by its own small sun.</p>
+  </div>
+  <figure><img loading="lazy" src="img/worlds/barren.webp" srcset="img/worlds/barren-800.webp 800w, img/worlds/barren.webp 1600w" sizes="(min-width:900px) 40vw, 100vw" width="1600" height="900" alt="The orb hovers over a dark shaft in a rocky orange desert under black sky."><figcaption>The surface</figcaption></figure>
+  <figure class="deep"><img loading="lazy" src="img/worlds/hidden.webp" srcset="img/worlds/hidden-800.webp 800w, img/worlds/hidden.webp 1600w" sizes="(min-width:900px) 60vw, 100vw" width="1600" height="900" alt="A cavern full of giant green mushrooms and ferns, lit by a small glowing sun."><figcaption>215 meters below it</figcaption></figure>
+</section>
+
+<section class="city">
+  <img loading="lazy" src="img/worlds/city.webp" srcset="img/worlds/city-800.webp 800w, img/worlds/city.webp 1600w" sizes="100vw" width="1600" height="900" alt="The orb hovers above a city street at night, between lit office towers.">
+  <div class="say">
+    <h2>They will notice you</h2>
+    <p>Cities are full of people, and people look up. First they film you. Then it makes the local news. Then come the helicopters, and after them the jets.</p>
+    <p>Go slowly, go at night, or turn into a bird.</p>
+  </div>
+</section>
+
+<section class="time">
+  <div class="say">
+    <h2>Every planet has a past</h2>
+    <p>Find enough relics and you can pull a whole planet into its deep past or its far future. Each era is a different world with its own life to document.</p>
+  </div>
+  <div class="slide" id="sl">
+    <img loading="lazy" src="img/worlds/barren.webp" width="1600" height="900" alt="A planet today: dead orange desert.">
+    <img loading="lazy" class="top" src="img/worlds/past.webp" width="1600" height="900" alt="The same planet in its deep past: forests, mushrooms and mountains.">
+    <span class="l">Deep past</span><span class="r">Today</span><i></i>
+    <input type="range" id="era" min="0" max="100" value="52" aria-label="Slide between the deep past and today">
+  </div>
+</section>
+
+<section class="gifts">
+  <h2>Other lights came before you</h2>
+  <p class="lead">Each one left a gift behind. Finding them changes what you can do.</p>
+  <ul id="gf"></ul>
+</section>
+
+<section class="how">
+  <h2>How to play</h2>
+  <dl>
+    <div><dt>Mouse, W A S D</dt><dd>Look and move</dd></div>
+    <div><dt>Space, C</dt><dd>Up and down</dd></div>
+    <div><dt>Shift</dt><dd>Go hypersonic</dd></div>
+    <div><dt>Right click</dt><dd>Dart in any direction</dd></div>
+    <div><dt>Hold left click</dt><dd>Document what you see</dd></div>
+    <div><dt>Q</dt><dd>Pulse to find hidden places</dd></div>
+    <div><dt>M</dt><dd>Star map</dd></div>
+    <div><dt>Z</dt><dd>Hide the display</dd></div>
+  </dl>
+  <p>Best on a computer with a mouse. Phones and tablets get touch controls. Your progress is saved in the browser you play in.</p>
+</section>
+</main>
+
+<footer>
+  <div class="end">
+    <img src="img/logo.webp" width="1100" height="380" alt="Stray Light">
+    <a class="play" href="play/">Play now</a>
+  </div>
+  <div class="by"><img src="img/tinymana.webp" width="600" height="154" alt="Tiny Mana Studios"><small>© 2026 Tiny Mana Studios. Every picture of a world on this page was taken inside the game.</small></div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
